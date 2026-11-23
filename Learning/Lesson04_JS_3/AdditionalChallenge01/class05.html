@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第5课：classList 样式类管理</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      padding-top: 60px;
+    }
+    /* 默认白天模式的卡片 */
+    .article-card {
+      width: 340px;
+      padding: 24px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+    /* 提前在 CSS 里写好“夜间模式”整套皮肤 */
+    .dark-theme {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: #e2e8f0;
+      color: #475569;
+      font-size: 13px;
+    }
+    /* 选中高亮皮肤 */
+    .tag.active {
+      background-color: #3b82f6;
+      color: #ffffff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="article-card">
+    <h3>前端开发最佳实践</h3>
+    <p>样式写在 CSS 类里，JS 只负责切换类名，代码干净又好维护！</p>
+    <span class="tag">#JavaScript</span>
+  </div>
+
+  <script>
+    const cardEl = document.querySelector('.article-card');
+    const tagEl = document.querySelector('.tag');
+
+    // 1. 切换夜间模式：原本没有 dark-theme，toggle 会自动加上它！
+    cardEl.classList.toggle('dark-theme');
+
+    // 2. 给标签添加 active 高亮类
+    tagEl.classList.add('active');
+
+    // 3. 用 contains 检查是否成功开启了夜间模式
+    if (cardEl.classList.contains('dark-theme')) {
+      console.log('当前已进入夜间护眼模式');
+    }
+  </script>
+</body>
+</html>

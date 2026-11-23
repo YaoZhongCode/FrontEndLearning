@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第5课练习</title>
+  <style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background-color: #f1f5f9;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        padding-top: 60px;
+    }
+    .nav-card, .like-card{
+        background-color: white;
+        width: 280px;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    /* 【CSS 美化与复习任务】
+      1. 全局盒模型重置 (* { margin: 0; padding: 0; box-sizing: border-box; })。
+      2. body 浅灰背景 (#f1f5f9)，Flex 布局水平居中排列两张卡片，间距 24px，顶部内边距 60px。
+      3. 公共卡片样式 (.nav-card, .like-card)：白色背景、宽 280px、内边距 24px、圆角 12px、阴影 0 4px 12px rgba(0,0,0,0.08)，Flex 纵向布局，gap: 15px。
+      4. 练习1里的菜单列表 (.menu-list)：list-style: none（去掉小圆点），Flex 纵向排列，gap: 8px。
+      5. 菜单项 (.menu-item)：内边距 10px 14px，圆角 8px，背景色 #f8fafc，颜色 #334155。
+      6. 菜单项激活状态 (.menu-item.active)：背景色 #3b82f6，文字颜色 white，字体加粗。
+      7. 练习2里的点赞按钮 (.like-btn)：宽 120px，padding: 10px，border: 2px solid #cbd5e1，background: white，border-radius: 999px（胶囊按钮），cursor: pointer。
+      8. 点赞按钮激活状态 (.like-btn.liked)：背景色 #fee2e2，边框颜色 #ef4444，文字颜色 #ef4444，字体加粗。
+    */
+    .menu-list{
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .menu-item{
+        padding: 10px 14px;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        color: #334155;
+    }
+    .menu-item.active{
+        background-color: #3b82f6;
+        color: white;
+        font-weight: bold;
+    }
+    .like-btn{
+        width: 120px;
+        padding: 10px;
+        border: 2px solid #cbd5e1;
+        background-color: white;
+        border-radius: 999px;
+        cursor: pointer;
+    }
+    .like-btn.liked{
+        background-color: #fee2e2;
+        border: 2px solid #ef4444;
+        color: #ef4444;
+        font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 【练习 1 HTML 任务】：导航栏高亮切换（add 与 remove）
+    创建一个 div (类名 nav-card)，里面包含：
+    1. h3 标题：“个人中心导航”
+    2. 一个 ul (类名 menu-list)，里面放 3 个 li (类名都为 menu-item)：
+       - 第 1 个 li：额外加上 active 类，id="item-home"，文字写“我的主页”
+       - 第 2 个 li：id="item-order"，文字写“我的订单”
+       - 第 3 个 li：id="item-setting"，文字写“账号设置”
+  -->
+    <div class="nav-card">
+        <h3>个人导航中心</h3>
+        <ul class="menu-list">
+            <li class="menu-item active" id="item-home">我的主页</li>
+            <li class="menu-item" id="item-order">我的订单</li>
+            <li class="menu-item" id="item-setting">账号设置</li>
+        </ul>
+    </div>
+
+  <!-- 【练习 2 HTML 任务】：一键点赞与状态检测（toggle 与 contains）
+    创建一个 div (类名 like-card)，里面包含：
+    1. h3 标题：“精彩文章互动”
+    2. 一个 button (类名 like-btn)，初始文字：“🤍 点赞”
+    3. 一个 p 标签 (类名 like-status)，初始文字：“点击上方按钮支持作者”
+  -->
+    <div class="like-card">
+        <h3>精彩文章互动</h3>
+        <button class="like-btn">🤍 点赞</button>
+        <p class="like-status">点击上方按钮支持作者</p>
+    </div>
+
+  <script>
+    // 【练习 1 JS 任务】
+    // 模拟用户从“我的主页”点击切换到了“我的订单”：
+    // 1. 获取 #item-home 和 #item-order
+    // 2. 使用 classList.remove() 移除 #item-home 上的 'active' 类
+    // 3. 使用 classList.add() 给 #item-order 添加 'active' 类
+    const itemHomeEl = document.querySelector("#item-home");
+    const itemOrderEl = document.querySelector("#item-order");
+    itemHomeEl.classList.remove('active');
+    itemOrderEl.classList.add('active');
+
+    // 【练习 2 JS 任务】
+    // 1. 获取 .like-btn 和 .like-status
+    // 2. 使用 classList.toggle() 切换 .like-btn 上的 'liked' 类
+    // 3. 结合你学过的 if...else 判断和 classList.contains('liked')：
+    //    - 如果包含 'liked' 类，就把按钮文字改成 "❤️ 已点赞"，把 .like-status 的文字改成 "感谢您的喜欢！"
+    //    - 否则，把按钮文字改回 "🤍 点赞"，把 .like-status 的文字改回 "点击上方按钮支持作者"
+    const likeBtnEl = document.querySelector('.like-btn');
+    const likeStatusEl = document.querySelector('.like-status');
+
+    likeBtnEl.classList.toggle('liked');
+    if(likeBtnEl.classList.contains('liked')){
+        console.log("liked类已添加");
+        likeBtnEl.textContent = "❤️ 已点赞";
+        likeStatusEl.textContent = "感谢您的喜欢！";
+        
+    }else{
+        likeBtnEl.textContent = '🤍 点赞';
+        likeStatusEl.textContent = '点击上方按钮支持作者';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS 02</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            background-color: #eee;
+            padding-top: 50px;
+        }
+        #panel{
+            width: 300px;
+            background-color: white;
+            border-radius: 16px;
+            border: 1px solid gray;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            padding: 8px;
+        }
+        #action-btn{
+            cursor: pointer;
+        }
+        #action-btn:disabled{
+            cursor: not-allowed;
+        }
+        #panel.active{
+            background-color: #22c55e;
+        }
+        #panel.error{
+            background-color: red;
+        }
+    </style>
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div id="panel" class="box" data-status="offline">
+        <h2 class="status-title">系统未连接</h2>
+        <div class="message-area">等待指令...</div>
+        <button id="action-btn" disabled>启动引擎</button>
+    </div>
+</body>
+</html>

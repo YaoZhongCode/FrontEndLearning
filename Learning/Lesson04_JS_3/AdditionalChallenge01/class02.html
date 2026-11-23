@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第2课：标准属性控制</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+    .profile-card {
+      background: white;
+      width: 300px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%; /* 圆形头像 */
+      object-fit: cover;
+      border: 3px solid #3b82f6;
+    }
+    .username-input {
+      width: 100%;
+      padding: 8px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .blog-link {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #3b82f6;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <!-- 初始图片是个占位图 -->
+    <img class="avatar" src="Images/avatar_default.webp" alt="头像">
+    <input class="username-input" type="text" value="默认游客_001">
+    <a class="blog-link" href="https://baidu.com" target="_blank">访问主页</a>
+  </div>
+
+  <script>
+    // 1. 抓取元素
+    const avatarEl = document.querySelector('.avatar');
+    const inputEl = document.querySelector('.username-input');
+    const linkEl = document.querySelector('.blog-link');
+
+    // 2. 读取输入框原本的值（可以在控制台看到）
+    console.log('修改前的用户名是：', inputEl.value);
+
+    // 3. 修改各个标准属性
+    avatarEl.src = "Images/avatar01.JPG"; // 换头像
+    inputEl.value = '前端学习小能手'; // 修改输入框里的默认文字
+    linkEl.href = 'https://mozilla.org'; // 修改跳转链接
+    linkEl.textContent = '前往 MDN 文档'; // 顺便结合第1课知识改个文字
+  </script>
+</body>
+</html>

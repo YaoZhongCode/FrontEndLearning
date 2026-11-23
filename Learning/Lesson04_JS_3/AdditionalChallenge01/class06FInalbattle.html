@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第6课：最终BOSS大闯关</title>
+  <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background-color: #f1f5f9;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding-top: 50px;
+        font-family: sans-serif;
+    }
+    .score-card, .task-card{
+        background-color: white;
+        width: 340px;
+        padding: 24px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    /* 【全局与公共 CSS 要求】
+      1. 通配符盒模型重置 (* { margin: 0; padding: 0; box-sizing: border-box; })。
+      2. body 浅灰背景 (#f1f5f9)，Flex 布局水平居中排列两张卡片，间距 30px，顶部内边距 50px，字体 sans-serif。
+      3. 两张卡片共同样式 (.score-card, .task-card)：白色背景、宽度 340px、内边距 24px、圆角 16px、阴影 0 8px 20px rgba(0,0,0,0.08)，Flex 纵向布局，gap: 16px。
+
+      【BOSS 1 专属 CSS 要求：游戏角色状态结算面板】
+      4. .hero-header：Flex 布局，左右两端对齐 (justify-content: space-between)，垂直居中。
+      5. .rank-badge（段位徽章）：默认背景 #e2e8f0，文字 #475569，padding: 4px 10px，圆角 6px，font-size: 13px，font-weight: bold。
+      6. .rank-badge.vip-gold（黄金王者皮肤）：背景 #fef3c7，文字 #d97706，边框 1px solid #f59e0b。
+      7. .hp-bar-bg（血条底槽）：宽 100%，高 18px，背景 #e2e8f0，圆角 999px，overflow: hidden。
+      8. .hp-bar-fill（实时血量条）：高 100%，默认宽 100%，背景 #22c55e。
+      9. .battle-btn（出战按钮）：宽 100%，padding: 10px，背景 #3b82f6，color: white，border: none，border-radius: 8px，font-weight: bold，cursor: pointer。
+      10. .battle-btn:disabled：背景 #cbd5e1，color: #64748b，cursor: not-allowed。*/
+    .hero-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .rank-badge{
+        background-color: #e2e8f0;
+        color: #475569;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    .rank-badge.vip-gold{
+        background-color: #fef3c7;
+        color: #d97706;
+        border: 1px solid #f59e0b;
+    }
+    .hp-bar-bg{
+        width: 100%;
+        height: 18px;
+        background-color: #e2e8f0;  
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .hp-bar-fill{
+        height: 100%;
+        width: 100%;
+        background-color: #22c55e;
+    }
+    .battle-btn{
+        width: 100%;
+        padding: 10px;
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .battle-btn:disabled{
+        background-color: #cbd5e1;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+    /*  【BOSS 2 专属 CSS 要求：智能待办清单（结合循环与属性读取）】
+      11. .task-list：list-style: none，Flex 纵向布局，gap: 10px。
+      12. .task-item：padding: 12px，border-radius: 8px，background: #f8fafc，border: 1px solid #e2e8f0，font-size: 14px，display: flex，justify-content: space-between，align-items: center。
+      13. .task-item.done（已完成样式）：background: #f0fdf4，border-color: #bbf7d0，color: #15803d，text-decoration: line-through（删除线）。
+    */
+    .task-list{
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .task-item{
+        padding: 12px;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .task-item.done{
+        background-color: #f0fdf4;
+        border-color: #bbf7d0;
+        color: #15803d;
+        text-decoration: line-through;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ==================== BOSS 1：游戏角色状态结算面板 ====================
+    【HTML 结构要求】
+    创建一个 div (类名 score-card)，给它加上自定义属性 data-hp="25" 和 data-win="true"：
+    1. 一个 div (类名 hero-header)，里面放：
+       - h3 标题：“暗影武僧”
+       - span 标签 (类名 rank-badge)，初始文字：“青铜学徒”
+    2. 一个 div (类名 hp-bar-bg)，里面嵌套一个 div (类名 hp-bar-fill)
+    3. 一个 p 标签 (类名 hp-text)，初始文字：“生命值计算中...”
+    4. 一个 button 按钮 (类名 battle-btn)，初始文字：“准备进入副本”
+  -->
+    <div class="score-card" data-hp="25" data-win="true">
+        <div class="hero-header">
+            <h3>暗影武僧</h3>
+            <span class="rank-badge">青铜学徒</span>
+        </div>
+        <div class="hp-bar-bg">
+            <div class="hp-bar-fill"></div>
+        </div>
+        <p class="hp-text">生命值计算中...</p>
+        <button class="battle-btn">准备进入副本</button>
+    </div>
+
+  <!-- ==================== BOSS 2：智能待办清单（循环批量渲染） ====================
+    【HTML 结构要求】
+    创建一个 div (类名 task-card)：
+    1. h3 标题：“今日学习任务清单”
+    2. 一个 ul (类名 task-list)，里面放 4 个 li (类名都为 task-item)，每个 li 都带有一个自定义属性 data-done：
+       - 第 1 个 li：data-done="true"，文字写“复习 HTML 盒模型与 Flex 布局”
+       - 第 2 个 li：data-done="true"，文字写“掌握 textContent 与 innerHTML”
+       - 第 3 个 li：data-done="false"，文字写“攻克 classList 样式类管理”
+       - 第 4 个 li：data-done="false"，文字写“完成最终 BOSS 综合实战”
+    3. 一个 p 标签 (类名 summary-text)，初始文字：“统计中...”
+  -->
+    <div class="task-card">
+        <h3>今日学习任务清单</h3>
+        <ul class="task-list">
+            <li class="task-item" data-done="true">复习 HTML 盒模型与 Flex 布局</li>
+            <li class="task-item" data-done="true">掌握 textContent 与 innerHTML</li>
+            <li class="task-item" data-done="false">攻克 classList 样式类管理</li>
+            <li class="task-item" data-done="false">完成最终 BOSS 综合实战</li>
+        </ul>
+        <p class="summary-text">统计中...</p>
+    </div>
+
+  <script>
+    // ==================== BOSS 1 JS 逻辑 ====================
+    // 1. 获取 .score-card, .rank-badge, .hp-bar-fill, .hp-text, .battle-btn
+    // 2. 用 getAttribute 读取 .score-card 上的 data-hp（注意：读出来是字符串，可用 Number() 转成数字）和 data-win
+    // 3. 动态血条控制：
+    //    - 用 .style.width 把 .hp-bar-fill 的宽度设为 `${hp}%`
+    //    - 用 if...else 判断：如果 hp <= 30，把 .hp-bar-fill 的背景色改为 '#ef4444'（濒危红），并用 innerHTML 让 .hp-text 显示：`⚠️ 生命垂危：仅剩 <strong>${hp}%</strong>`
+    //    - 否则，背景色保持 '#22c55e'，.hp-text 显示：`✅ 状态良好：当前血量 ${hp}%`
+    // 4. 段位与按钮控制：
+    //    - 如果 win === 'true'，用 classList.add() 给 .rank-badge 加上 'vip-gold' 类，并把文字改为 "荣耀黄金"
+    //    - 如果 hp <= 30，把 .battle-btn 的 disabled 设为 true，文字改为 "血量过低，禁止出战"
+    const scoreCardEl = document.querySelector('.score-card');
+    const rankBadgeEl = document.querySelector('.rank-badge');
+    const hpBarFillEl = document.querySelector('.hp-bar-fill');
+    const hpTextEl = document.querySelector('.hp-text');
+    const battleBtnEl = document.querySelector('.battle-btn');
+
+    let dataHp = scoreCardEl.getAttribute('data-hp');
+    dataHp = Number(dataHp);
+    console.log(typeof dataHp);
+    const isWin = scoreCardEl.getAttribute('data-win');
+    hpBarFillEl.style.width = `${dataHp}%`;
+    if(dataHp <= 30){
+        hpBarFillEl.style.backgroundColor = '#ef4444';
+        hpTextEl.innerHTML = `⚠️ 生命垂危：仅剩 <strong>${dataHp}%</strong>`;
+        battleBtnEl.disabled = true;
+        battleBtnEl.textContent = '血量过低，禁止出战';
+    }else{
+        hpBarFillEl.style.backgroundColor = '#22c55e';
+        hpTextEl.textContent = `✅ 状态良好：当前血量 ${dataHp}%`;
+    }
+    if(isWin === 'true'){
+        rankBadgeEl.classList.add('vip-gold');
+        rankBadgeEl.textContent = '荣耀黄金';
+    }
+    // ==================== BOSS 2 JS 逻辑 ====================
+    // 1. 使用 document.querySelectorAll('.task-item') 获取所有 4 个任务 li，存入变量 taskItems
+    // 2. 获取 .summary-text，再定义一个计数器变量 doneCount = 0
+    // 3. 使用 for 循环遍历 taskItems（提示：for (let i = 0; i < taskItems.length; i++)）：
+    //    - 取出当前循环到的元素：const item = taskItems[i];
+    //    - 用 getAttribute('data-done') 读取它的完成状态
+    //    - 如果状态为 'true'：
+    //        a) 给 item 添加 'done' 类（classList.add）
+    //        b) 给 item 的 textContent 后面加上 " ✅"（例如：item.textContent = item.textContent + ' ✅'）
+    //        c) doneCount 计数器加 1（doneCount++）
+    //    - 否则（状态为 'false'）：
+    //        a) 给 item 的 textContent 后面加上 " ⏳"
+    // 4. 循环结束后，用 innerHTML 让 .summary-text 显示：`今日进度：已完成 <strong>${doneCount}</strong> / ${taskItems.length} 项任务！`
+    const taskItems = document.querySelectorAll('.task-item');
+    console.log(taskItems);
+    const summaryTextEl = document.querySelector('.summary-text');
+    let doneCount = 0;
+    for(let i = 0; i < taskItems.length; i++){
+        const item = taskItems[i];
+        let isDone = item.getAttribute('data-done');
+        // isDone = Boolean(isDone);
+        // console.log(typeof isDone);
+        if(isDone === 'true'){
+            item.classList.add('done');
+            item.textContent += ' ✅';
+            doneCount++;
+        }
+        else{
+            item.textContent += ' ⏳';
+        }
+    }
+    summaryTextEl.innerHTML = `今日进度：已完成 <strong>${doneCount}</strong> / ${taskItems.length} 项任务！`;
+  </script>
+</body>
+</html>

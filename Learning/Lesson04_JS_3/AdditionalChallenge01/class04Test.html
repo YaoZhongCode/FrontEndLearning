@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第4课练习</title>
+  <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background-color: #f1f5f9;
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        padding-top: 60px;
+    }
+    .battery-card, .notice-card{
+        background-color: white;
+        width: 280px;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    /* 【CSS 美化与复习任务】
+      1. 全局盒模型重置 (* { margin: 0; padding: 0; box-sizing: border-box; })。
+      2. body 浅灰背景 (#f1f5f9)，Flex 布局水平居中排列两张卡片，间距 24px，顶部内边距 60px。
+      3. 公共卡片样式 (.battery-card, .notice-card)：白色背景、宽 280px、内边距 24px、圆角 12px、阴影 0 4px 12px rgba(0,0,0,0.08)，使用 Flex 纵向布局 (flex-direction: column)，元素间距 gap: 15px。
+      4. 练习1里的电池外框 (.battery-box)：宽 120px，高 50px，边框 3px solid #334155，圆角 8px，内边距 4px。
+      5. 电池内部电量条 (.battery-level)：初始宽 100%，高 100%，背景色 #22c55e（绿色），圆角 4px。
+      6. 练习2里的警告弹窗 (.alert-box)：背景色 #fee2e2，文字颜色 #dc2626，内边距 12px，圆角 8px，字体大小 14px。
+    */
+    .battery-box{
+        width: 120px;
+        height: 50px;
+        border: 3px solid #334155;
+        border-radius: 8px;
+        padding: 4px;
+    }
+    .battery-level{
+        width: 100%;
+        height: 100%;
+        background-color: #22c55e;
+        border-radius: 4px;
+    }
+    .alert-box{
+        background-color: #fee2e2;
+        color: #dc2626;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 【练习 1 HTML 任务】：手机低电量预警面板
+    创建一个 div (类名 battery-card)，里面包含：
+    1. h3 标题：“设备电量状态”
+    2. div (类名 battery-box)，里面嵌套一个 div (类名 battery-level)
+    3. p 标签 (类名 battery-text)，初始文字：“剩余电量：100%”
+  -->
+    <div class="battery-card">
+        <h3>设备电量状态</h3>
+        <div class="battery-box">
+            <div class="battery-level"></div>
+        </div>
+        <p class="battery-text">剩余电量：100%</p>
+    </div>
+
+  <!-- 【练习 2 HTML 任务】：消息通知显示/隐藏控制
+    创建一个 div (类名 notice-card)，里面包含：
+    1. h3 标题：“系统消息中心”
+    2. div (类名 alert-box)，文字写：“⚠️ 您的会员将在今天到期！”
+    3. p 标签 (类名 status-tip)，初始文字：“当前有一条未读警告”
+  -->
+    <div class="notice-card">
+        <h3>系统消息中心</h3>
+        <div class="alert-box">⚠️ 您的会员将在今天到期！</div>
+        <p class="status-tip">当前有一条未读警告</p>
+    </div>
+
+  <script>
+    // 【练习 1 JS 任务】
+    // 1. 获取 .battery-level 和 .battery-text
+    // 2. 模拟电量下降到 15%：用 .style 修改 .battery-level 的宽度为 '15%'，背景色 (backgroundColor) 改为 '#ef4444'（红色）
+    // 3. 修改 .battery-text 的文字为 "警告：剩余电量仅 15%，请及时充电！"，并用 .style 把它的文字颜色改为 '#ef4444'，字体加粗 (fontWeight = 'bold')
+    const batteryLevelEl = document.querySelector(".battery-level");
+    const batteryTextEl = document.querySelector(".battery-text");
+    batteryLevelEl.style.width = "15%";
+    batteryLevelEl.style.backgroundColor = "#ef4444";
+    batteryTextEl.textContent = "警告：剩余电量仅 15% 请及时充电！";
+    batteryTextEl.style.color = "#ef4444";
+    batteryTextEl.style.fontWeight = "bold";
+
+    // 【练习 2 JS 任务】
+    // 1. 获取 .alert-box 和 .status-tip
+    // 2. 模拟用户关闭了警告弹窗：用 .style 把 .alert-box 的 display 属性设为 'none'（隐藏元素）
+    // 3. 修改 .status-tip 的文字为 "✅ 所有警告已处理完毕"，并用 .style 把文字颜色改为 '#16a34a'，字体大小 (fontSize) 改为 '15px'
+    const alertBoxEl = document.querySelector(".alert-box");
+    const statusTipEl = document.querySelector(".status-tip");
+    alertBoxEl.style.display = "none";
+    statusTipEl.textContent = "✅ 所有警告已处理完毕";
+    statusTipEl.style.color = "#16a34a";
+    statusTipEl.style.fontSize = "15px";
+  </script>
+</body>
+</html>

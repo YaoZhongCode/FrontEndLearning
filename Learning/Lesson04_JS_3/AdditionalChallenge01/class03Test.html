@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第3课练习</title>
+  <style>
+    /* 【CSS 美化与复习任务】
+      1. 全局盒模型重置 (* { margin: 0; padding: 0; box-sizing: border-box; })。
+      2. 给 body 设置浅灰背景 (#f1f5f9)，使用 Flex 布局让两张卡片水平并排居中，间距 24px，顶部内边距 60px。
+      3. 两张卡片共同样式 (.coupon-card, .submit-card)：白色背景、宽 280px、内边距 24px、圆角 12px、阴影 0 4px 12px rgba(0,0,0,0.08)。
+      4. 练习1里的优惠券标签 (.coupon-badge)：默认背景 #fef3c7，文字颜色 #d97706，内边距 8px 12px，圆角 6px，上下外边距 15px 0，字体加粗。
+      5. 练习2里的提交按钮 (.submit-btn)：宽 100%，内边距 10px，背景色 #3b82f6，文字白色，无边框，圆角 6px，鼠标指针 cursor: pointer，上外边距 15px。
+      6. 给 .submit-btn 加上 :disabled 状态样式：背景色变成 #94a3b8，鼠标指针变成 cursor: not-allowed。
+    */
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background-color: #f1f5f9;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        padding-top: 60px;
+    }
+    .coupon-card, .submit-card{
+        background-color: white;
+        width: 280px;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .coupon-badge{
+        background-color: #fef3c7;
+        color: #d97706;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin: 15px 0;
+        font-weight: bold;
+    }
+
+    /* 直接用flex布局来控制元素间距，就不去痛苦的一个一个设置上外边距下外边距了 */
+    .submit-card{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+    .submit-btn{
+        width: 100%;
+        padding: 10px;
+        background-color: #3b82f6;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .submit-btn:disabled{
+        background-color: #94a3b8;
+        cursor: not-allowed;
+    }
+    /* 给他们两个搞到一行去，好看一点 */
+    .human-check-box{
+        display: flex;
+        gap: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 【练习 1 HTML 任务】：优惠券数据读取与状态更新
+    创建一个 div (类名 coupon-card)，给它添加一个自定义属性 data-discount="8.5折"，里面包含：
+    1. h3 标题：“专属福利券”
+    2. div 标签 (类名 coupon-badge)，初始文字为“待激活”
+    3. p 标签 (类名 coupon-tip)，初始文字为“正在查询折扣力度...”
+  -->
+    <div class="coupon-card" data-discount="8.5折">
+        <h3>专属福利券</h3>
+        <div class="coupon-badge">待激活</div>
+        <p class="coupon-tip">正在查询折扣力度...</p>
+    </div>
+
+  <!-- 【练习 2 HTML 任务】：验证码防误触按钮
+    创建一个 div (类名 submit-card)，里面包含：
+    1. h3 标题：“账号安全验证”
+    2. 一个 div 包裹一个复选框 input (type="checkbox"，类名 human-check) 和文字“我不是机器人”
+    3. 一个 button 按钮 (类名 submit-btn)，初始添加 disabled 属性，文字写“确认提交”
+  -->
+    <div class="submit-card">
+        <h3>账号安全验证</h3>
+        <div class="human-check-box">
+            <input type="checkbox" class="human-check">
+            <p>我不是机器人</p>
+        </div>
+        <button class="submit-btn" disabled>确认提交</button>
+    </div>
+
+  <script>
+    // 【练习 1 JS 任务】
+    // 1. 获取 .coupon-card、.coupon-badge 和 .coupon-tip
+    // 2. 用 getAttribute() 读取 .coupon-card 上的 data-discount 属性值，存入变量 discount
+    // 3. 修改 .coupon-tip 的文字为：`恭喜！您获得了一张 ${discount} 优惠券`
+    // 4. 修改 .coupon-badge 的文字为 "已激活"，并用 setAttribute() 给它添加一个自定义属性 data-status="active"
+    const couponCardEl = document.querySelector(".coupon-card");
+    const couponBadgeEl = document.querySelector(".coupon-badge");
+    const couponTipEl = document.querySelector(".coupon-tip");
+    let discount = couponCardEl.getAttribute("data-discount");
+    couponTipEl.textContent = `恭喜！您获得了一张${discount}优惠卷`;
+    couponBadgeEl.textContent = "已激活";
+    couponBadgeEl.setAttribute("data-status", "active");
+
+    // 【练习 2 JS 任务】
+    // 1. 获取 .human-check 和 .submit-btn
+    // 2. 模拟用户通过验证：将 .human-check 的 checked 属性设为 true
+    // 3. 解除按钮禁用：将 .submit-btn 的 disabled 属性设为 false，并将按钮文字改为 "验证通过，立即提交"
+    const humanCheckEl = document.querySelector(".human-check");
+    const submitBtnEl = document.querySelector(".submit-btn");
+    // humanCheckEl.setAttribute("checked", "true"); 同样可行
+    humanCheckEl.checked = true;
+    submitBtnEl.disabled = false;
+    submitBtnEl.textContent = "验证通过，立即提交";
+    
+  </script>
+</body>
+</html>

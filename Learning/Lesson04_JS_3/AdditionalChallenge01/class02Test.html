@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第2课练习</title>
+  <style>
+    /* 【CSS 美化任务】
+      1. 给 body 设置浅灰背景 (#eef2f6)，使用 Flex 布局让里面的两个卡片水平并排居中显示，卡片之间留 20px 间距 (gap: 20px)，顶部留 50px 内边距。
+      2. 练习1卡片 (.weather-card)：白色背景、宽度 260px、内边距 20px、圆角 12px、加一点淡淡的盒子阴影 (box-shadow)、文字居中。里面的图片 (.weather-icon) 宽高设为 80px，圆角 8px。
+      3. 练习2卡片 (.search-card)：白色背景、宽度 300px、内边距 20px、圆角 12px、同样的盒子阴影。里面的输入框 (.search-input) 宽度 100%、内边距 10px、边框 1px solid #cbd5e1、圆角 6px、下外边距 15px。里面的提示文字 (.tip) 字体大小 14px，颜色 #64748b。
+    */
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    input{
+        outline: none;
+        border: none;
+        background: none;
+    }
+    body{
+        background-color: #eef2f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding-top: 50px;
+    }
+    
+    .weather-card{
+        background-color: white;
+        width: 260px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 10px #eee;
+        text-align: center;
+    }
+    .weather-icon{
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+    }
+    .search-card{
+        background-color: white;
+        width: 300px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 10px #eee;
+    }
+    .search-input{
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        margin-bottom: 15px;
+    }
+    .tip{
+        font-size: 14px;
+        color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 【练习 1 HTML 任务】：天气卡片换图
+    创建一个 div (类名 weather-card)，里面包含：
+    1. 一个 h3 标题，写上“今日天气”
+    2. 一张 img 图片 (类名 weather-icon)，初始 src 填 "https://placeholder.com"，alt 填 "多云"
+    3. 一个 p 标签 (类名 weather-text)，写上“阴天转多云”
+  -->
+    <div class="weather-card">
+        <h3>今日天气</h3>
+        <img class="weather-icon" src="Images/cloudy.jpeg" alt="多云">
+        <p class="weather-text">阴天转多云</p>
+    </div>
+
+  <!-- 【练习 2 HTML 任务】：搜索框自动填充与读取
+    创建一个 div (类名 search-card)，里面包含：
+    1. 一个 h3 标题，写上“快捷搜索”
+    2. 一个文本输入框 input (类名 search-input)，type="text"，初始 value 设为 "HTML基础"
+    3. 一个空的 p 标签 (类名 tip)
+  -->
+    <div class="search-card">
+        <h3>快捷搜索</h3>
+        <input class="search-input" type="text" value="HTML基础">
+        <p class="tip"></p>
+    </div>
+
+  <script>
+    // 【练习 1 JS 任务】
+    // 1. 获取 .weather-icon 和 .weather-text
+    // 2. 将图片的 src 修改为 "https://placeholder.com"
+    // 3. 将图片的 alt 修改为 "晴天"
+    // 4. 将 .weather-text 的文字内容改为 "阳光明媚 26°C"
+    const weatherIconEl = document.querySelector(".weather-icon");
+    const weatherTextEl = document.querySelector(".weather-text");
+    // console.log(weatherIconEl);
+    weatherIconEl.src = "Images/sunshine.jpeg";
+    weatherIconEl.alt = "晴天";
+    weatherTextEl.textContent = "阳光明媚 26°C";
+
+    // 【练习 2 JS 任务】
+    // 1. 获取 .search-input 和 .tip
+    // 2. 先用变量 oldVal 保存输入框原来的 value 值
+    // 3. 将输入框的 value 修改为 "JavaScript DOM 实战"
+    // 4. 用 innerHTML 让 .tip 显示：已为您从【原来的值】自动更新为最新搜索词！（提示：使用模板字符串 `${oldVal}` 拼接，并把原来的值用 <strong> 标签加粗）
+    const searchInputEl = document.querySelector(".search-input");
+    const tipEl = document.querySelector(".tip");
+    let oldVal = searchInputEl.value;
+    searchInputEl.value = "JavaScript DOM 实战";
+    tipEl.innerHTML = `已为您从【<strong>${oldVal}</strong>】自动更新为最新搜索词！`;
+  </script>
+</body>
+</html>

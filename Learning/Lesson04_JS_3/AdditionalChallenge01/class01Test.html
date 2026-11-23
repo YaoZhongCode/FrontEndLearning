@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>class 01 test</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .product-box{
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .banner{
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 10px auto;
+            width: 500px;
+        }
+        .vip-tag{
+            color: gold;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="product-box">
+        <h3>限量版球鞋</h3>
+        <p id="status">库存充足</p>
+    </div>
+
+    <div class=" banner">
+        <p class="welcome-msg"></p>
+    </div>
+
+    <script>
+        // 练习 1：电商商品状态更新（基础）
+        // • HTML/CSS 要求：创建一个 div（类名 .product-box），给它加上浅灰色背景（#f4f4f4）、内边距 15px 和圆角。里面放一个 h3 标签（显示“限量版球鞋”）和一个 p 标签（类名 .status，初始文字为“库存充足”）。
+        // • JS 要求：使用 querySelector() 获取 .status 元素，利用 textContent 把它的文字改成“已售罄”。
+        const statusEl = document.querySelector('#status');
+        statusEl.textContent = "已售罄"; 
+
+        //练习 2：VIP 欢迎横幅（进阶）
+        //• HTML/CSS 要求：创建一个 div（类名 .banner），设置深蓝色背景（#1e293b）、白色文字、文字居中。里面放一个空的 p 标签（类名 .welcome-msg）。再提前在 <style> 里写好一个 .vip-tag 类（金色文字 gold、加粗）。
+        // • JS 要求：获取 .welcome-msg，使用 innerHTML 往里面写入：尊贵的 <span class="vip-tag">黄金会员</span>，欢迎回来！
+        const welcomeEl = document.querySelector(".welcome-msg");
+        welcomeEl.innerHTML = '尊贵的 <span class="vip-tag">黄金会员</span>，欢迎回来！';
+
+    </script>
+</body>
+</html>

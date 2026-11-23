@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第3课：布尔状态与自定义属性</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding-top: 60px;
+    }
+    .order-box {
+      background: white;
+      width: 320px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+    .agree-row {
+      margin: 15px 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .pay-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #10b981;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    /* CSS 伪类：当按钮处于 disabled 状态时的样式 */
+    .pay-btn:disabled {
+      background-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 自定义属性 data-order-no 用来存放订单号 -->
+  <div class="order-box" data-order-no="ORD-2026-999">
+    <h3>订单确认</h3>
+    <p class="order-info">正在读取订单号...</p>
+
+    <div class="agree-row">
+      <input type="checkbox" class="agree-check"> 我已阅读并同意《用户协议》
+    </div>
+
+    <!-- 默认禁用按钮 -->
+    <button class="pay-btn" disabled>立即支付</button>
+  </div>
+
+  <script>
+    const boxEl = document.querySelector('.order-box');
+    const infoEl = document.querySelector('.order-info');
+    const checkEl = document.querySelector('.agree-check');
+    const btnEl = document.querySelector('.pay-btn');
+
+    // 1. 使用 getAttribute 读取自定义属性 data-order-no
+    const orderNumber = boxEl.getAttribute('data-order-no');
+    infoEl.textContent = `当前订单编号：${orderNumber}`;
+
+    // 2. 使用 setAttribute 新增一个自定义属性，标记为已核验
+    boxEl.setAttribute('data-verified', 'yes');
+
+    // 3. 修改布尔属性：自动帮用户勾选协议，并解除按钮的禁用状态
+    checkEl.checked = true;
+    btnEl.disabled = false;
+  </script>
+</body>
+</html>
