@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - 01</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #console-box{
+            width: 500px;
+            padding: 15px;
+            background-color: #eee;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .log-item{
+            font-size: 14px;
+            color: #847a7a;
+        }
+    </style>
+    <script src="main01.js" defer></script>
+</head>
+<body>
+    <div id="console-box">
+        <h3>系统运行日志</h3>
+        <ul id="log-list">
+            <li class="log-item">系统初始化完成</li>
+        </ul>
+    </div>
+</body>
+</html>

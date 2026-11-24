@@ -42,7 +42,7 @@
 ### 🖱️ 模块三：DOM 节点操作与事件驱动 (第 83 ~ 89 课)
 
 - [x] **第 83 课**：DOM 树结构与节点选择器 (`querySelector` / `querySelectorAll`)
-- [ ] **第 84 课**：DOM 内容改写、属性控制与样式类管理 (`classList`)
+- [x] **第 84 课**：DOM 内容改写、属性控制与样式类管理 (`classList`)
 - [ ] **第 85 课**：DOM 节点的动态创建、插入、删除与克隆
 - [ ] **第 86 课**：事件监听 (`addEventListener`) 与事件对象 (`event`)
 - [ ] **第 87 课**：事件流机制（捕获、冒泡）与事件委托 (`Event Delegation`)
