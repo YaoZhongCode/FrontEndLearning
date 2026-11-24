@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - 02</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #notification-area{
+            background-color: rgba(0, 255, 255, 0.08);
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            border-radius: 10px;
+            border: 2px solid #eee;
+            gap: 10px;
+            padding: 14px;
+        }
+        .task{
+            font-size: 14px;
+            color: #847171;
+        }
+    </style>
+    <script src="main02.js" defer></script>
+</head>
+<body>
+    <div id="notification-area">
+        <div id="top-alert">重要提示：系统将在5分钟后维护</div>
+        <ul id="task-container">
+            <li class="task">修复登录页面式样</li>
+            <li class="task completed">配置服务器环境</li>
+            <li class="task">编写接口文档</li>
+            <li class="task completed">初始化数据库</li>
+        </ul>
+    </div>
+</body>
+</html>
