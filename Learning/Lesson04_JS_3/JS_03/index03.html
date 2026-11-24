@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - 03</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #news-board{
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(0, 255, 255, 0.08);
+            border-radius: 14px;
+            border: 3px solid #eee;
+            margin: 20px auto;
+            gap: 10px;
+            padding: 10px 20px;
+        }
+        .news-item{
+            font-size: 14px;
+            color: #858585;
+            margin: 4px;
+        }
+        .emergency{
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+    <script src="main03.js" defer></script>
+</head>
+<body>
+    <div id="news-board">
+        <h3>实时快讯</h3>
+        <ul id="news-list">
+            <li class="news-item">旧闻 1 ： 常规系统巡检完成</li>
+            <li class="news-item" id="target-news">旧闻 2 ： 数据库备份结束</li>
+        </ul>
+    </div>
+</body>
+</html>
