@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - 01</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #eee;
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            justify-items: center;
+            align-items: center;
+            padding-top: 40px;
+            gap: 12px;
+        }
+        .control-panel{
+            width: 260px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 16px;
+        }
+        #lamp-box{
+            border-radius: 8px;
+            padding: 4px 6px;
+        }
+        #lamp-box.lamp{
+            background-color: #333;
+            color: red;
+        }
+        #lamp-box.light-on{
+            background-color: #bebdbd;
+            color: green;
+        }
+        #hover-zone{
+            width: 85%;
+            text-align: center;
+            border: 1px solid #333;
+            padding: 6px 12px;
+        }
+    </style>
+    <script src="main01.js" defer></script>
+</head>
+<body>
+    <div class="control-panel">
+        <div id="lamp-box" class="lamp">台灯已关闭</div>
+        <button id="switch-btn">开关台灯</button>
+        <div id="hover-zone">安全感应区</div>
+    </div>
+</body>
+</html>
