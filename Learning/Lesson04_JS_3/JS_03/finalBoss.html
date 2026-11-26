@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>finalBoss 03</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .dashboard{
+            max-width: 1000px;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            border: 3px solid gray;
+            border-radius: 14px;
+            gap: 12px;
+            margin: 40px;
+        }
+        .daash-header{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        /* 为什么这个不生效？ */
+        .dash-header h1{
+            color: #666;
+        }
+        #server-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .server-card{
+            padding: 10px;
+            border-radius: 16px;
+            border: 2px solid #999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+        .online{
+            background-color: greenyellow;
+            border: 2px solid green;
+        }
+        .offline{
+            background-color: rgb(253, 162, 162);
+            border: 2px solid red;
+        }
+    </style>
+    <script src="finalBoss.js" defer></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dash-header">
+            <h1>服务器集群监控看板</h1>
+        </header>
+        <main id="server-grid">
+            <div id="template-server" class="server-card offline">
+                <h3 class="server-name">备用节点-00</h3>
+                <p class="server-ip">192.168.1.100</p>
+                <span class="server-status">已离线</span>
+            </div>
+            <div id="node-alpha" class="server-card online">
+                <h3 class="server-name">华东核心-01</h3>
+                <p class="server-ip">10.0.1.12</p>
+                <span class="server-status">运行中</span>
+            </div>
+            <div id="node-beta" class="server-card online">
+                <h3 class="server-name">华南核心-02</h3>
+                <p class="server-ip">10.0.2.34</p>
+                <span class="server-status">运行中</span>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
