@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 -02</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #panel{
+            margin: 40px auto;
+            width: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgb(214, 255, 152);
+            gap: 20px;
+            padding: 20px;
+        }
+        button{
+            width: 120px;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .selected{
+            background-color: blue;
+            color: white;
+        }
+    </style>
+    <script src="main02.js" defer></script>
+</head>
+<body>
+    <div id="panel">
+        <button class="option-btn">选项A</button>
+        <button class="option-btn">选项B</button>
+        <button class="option-btn">选项C</button>
+        <p id="status-text">当前状态：等待操作</p>
+    </div>
+</body>
+</html>
