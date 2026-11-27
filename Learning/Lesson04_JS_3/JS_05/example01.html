@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第 87 课 - 1：阻止默认行为</title>
+  <script src="example01.js" defer></script>
+</head>
+<body>
+  <!-- 场景 1：表单提交拦截 -->
+  <form id="login-form">
+    <input type="text" id="username-input" placeholder="请输入用户名">
+    <button type="submit">登录</button>
+  </form>
+  <p id="tip-text">等待提交...</p>
+
+  <hr>
+
+  <!-- 场景 2：超链接跳转拦截 -->
+  <a id="banned-link" href="https://www.baidu.com">点我前往百度（已被拦截）</a>
+</body>
+</html>

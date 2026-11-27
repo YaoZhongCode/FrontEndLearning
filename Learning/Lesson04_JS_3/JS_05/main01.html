@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - 01</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #app{
+            width: 500px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            margin: 30px auto;
+            background-color: cyan;
+            border-radius: 16px;
+            border: 2px solid #666;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #comment-input{
+            width: 160px;
+            height: 60px;
+        }
+    </style>
+    <script src="main01.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <form id="comment-form">
+            <input type="text" id="comment-input" placeholder="输入评论内容">
+            <button type="submit">发布评论</button>
+        </form>
+        <p id="feedback">状态：准备就绪</p>
+        <a id="docs-link" href="https://developer.mozilla.org">查看官方技术文档</a>
+    </div>
+</body>
+</html>
