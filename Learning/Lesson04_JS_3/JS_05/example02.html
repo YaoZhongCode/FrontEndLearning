@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>第 87 课 - 2：事件冒泡与阻止冒泡</title>
+  <style>
+    .post-card { width: 300px; padding: 20px; border: 2px solid #333; background-color: #f9f9f9; cursor: pointer; }
+    .like-btn { padding: 6px 12px; margin-top: 10px; cursor: pointer; }
+  </style>
+  <script src="example02.js" defer></script>
+</head>
+<body>
+  <div id="post-card" class="post-card">
+    <h3>点击卡片查看文章详情</h3>
+    <button id="like-btn" class="like-btn">点赞 (0)</button>
+  </div>
+  <p id="log-text">操作日志：暂无</p>
+</body>
+</html>

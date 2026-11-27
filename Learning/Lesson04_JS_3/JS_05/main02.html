@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - 02</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #product-box{
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            background-color: #eee;
+            margin: 30px auto;
+            border: 2px solid #333;
+            border-radius: 18px;
+        }
+        #action-log{
+            text-align: center;
+        }
+    </style>
+    <script src="main02.js" defer></script>
+</head>
+<body>
+    <div id="product-box" class="product-box">
+        <h4>无线降噪耳机</h4>
+        <p>价格：￥599</p>
+        <button id="buy-btn">直接购买</button>
+        <button id="detail-btn">查看参数（测试冒泡）</button>
+    </div>
+    <p id="action-log">状态：等待点击</p>
+</body>
+</html>
