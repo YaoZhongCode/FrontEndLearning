@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05-finalBoss</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        #workspace{
+            display: flex;
+            flex-direction: column;
+            margin: 20px auto;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #ticket-form{
+            background-color: antiquewhite;
+            padding: 10px 20px;
+            border: 1px solid #333;
+            border-radius: 12px;
+        }
+
+        #ticket-list{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px, 1fr));
+            background-color: #eee;
+            border: 2px solid green;
+            border-radius: 18px;
+            max-width: 1000px;
+            gap: 20px;
+            padding: 20px;
+        }
+        .ticket-card{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            padding: 10px 20px;
+            background-color: rgb(255, 241, 225);
+            transition: all 0.2s;
+        }
+        /* 鼠标悬停效果 */
+        .ticket-card:hover{
+            transform: translateY(-4px);
+            box-shadow: 0 8px 10px #333;
+        }
+
+        .selected{
+            border: 3px solid purple;
+            background-color: antiquewhite;
+        }
+
+        .resolved{
+            text-decoration: line-through;
+            color: #999;
+        }
+        .delete-btn{
+            background-color: red;
+            padding: 6px;
+            font-weight: bold;
+            color: white;
+        }
+        .resolve-btn{
+            background-color: rgb(78, 219, 78);
+            padding: 6px;
+            font-weight: bold;
+        }
+    </style>
+    <script src="finalBoss.js" defer></script>
+</head>
+<body>
+    <div id="workspace">
+        <h2>运维工单调度中心</h2>
+
+        <form id="ticket-form">
+            <input type="text" id="ticket-input" placeholder="输入新工单内容...">
+            <button type="submit">派发工单</button>
+        </form>
+
+        <p id="status-bar">系统状态：运行正常，等待指令</p>
+
+        <div id="ticket-list">
+
+            <div class="ticket-card">
+                <span class="ticket-title">修复数据库连接池超时</span>
+                <a href="https://developer.mozilla.org" class="manual-link">排查手册</a>
+                <button class="resolve-btn">标记已解决</button>
+                <button class="delete-btn">删除</button>
+            </div>
+
+            <div class="ticket-card">
+                <span class="ticket-title">升级 Nginx 反向代理配置</span>
+                <a href="https://developer.mozilla.org" class="manual-link">排查手册</a>
+                <button class="resolve-btn">标记已解决</button>
+                <button class="delete-btn">删除</button>
+            </div>
+        </div>
+
+       
+    </div>
+</body>
+</html>
